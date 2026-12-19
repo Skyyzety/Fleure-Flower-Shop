@@ -1,0 +1,358 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ФЛЁРЕ — цветочная мастерская</title>
+<style>
+:root{--bg:#fbf7f3;--ink:#392b2b;--muted:#796a66;--rose:#ead9d3;--terra:#a75d4e;--line:#eadfd9;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.4,0,.2,1);--ease-inout:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,sans-serif;overflow-x:hidden;
+  opacity:0;animation:pageFade 1.4s var(--ease-soft) .1s forwards}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400}
+
+/* ---------- прогресс загрузки ---------- */
+.pagebar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--terra);z-index:50;
+  animation:barGrow 1.6s var(--ease) forwards, barFade 1s ease 1.7s forwards}
+@keyframes barGrow{from{width:0}to{width:100%}}
+@keyframes barFade{to{opacity:0}}
+
+/* ---------- контент мягко поднимается ---------- */
+main,header.head,footer.footer{animation:contentRise 1.6s var(--ease) .15s both}
+@keyframes contentRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- верхняя полоска ---------- */
+.top{background:#eee3dc;text-align:center;padding:7px;font-size:11px;letter-spacing:2px;
+  animation:topSlide 1.2s var(--ease) .25s both}
+@keyframes topSlide{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+
+/* ---------- шапка ---------- */
+.head{position:sticky;top:0;background:#fbf7f3ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:29px;letter-spacing:4px;display:inline-block;
+  transition:letter-spacing .9s var(--ease),transform .9s var(--ease)}
+.brand:hover{letter-spacing:6px;transform:scale(1.015)}
+.brand small{display:block;font:9px Arial;letter-spacing:2px;text-align:center;color:var(--muted)}
+
+.links{display:flex;gap:25px}
+.links a,a{color:inherit;text-decoration:none}
+.links a{position:relative;padding-bottom:3px;transition:color .8s var(--ease)}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--terra);
+  transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease)}
+.links a:hover{color:var(--terra)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- КНОПКИ с плавной заливкой ---------- */
+button{cursor:pointer;font:inherit}
+.pill,.btn,.add{position:relative;overflow:hidden;isolation:isolate;
+  transition:color .8s var(--ease),border-color .8s var(--ease),transform .8s var(--ease),box-shadow .8s var(--ease)}
+.pill::before,.btn::before,.add::before{
+  content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left center;
+  transition:transform 1s var(--ease)}
+.pill::after,.btn::after,.add::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:0;z-index:-1;
+  transition:height 1s var(--ease)}
+
+.pill,.btn{padding:13px 20px;border:1px solid var(--terra);background:var(--terra);color:white}
+.pill{background:transparent;color:var(--ink);border-color:var(--line)}
+.pill::before{background:var(--terra)}
+.pill:hover{color:#fff;border-color:var(--terra);transform:translateY(-2px);box-shadow:0 14px 32px #a75d4e22}
+.pill:hover::before{transform:scaleX(1)}
+
+.btn::before{background:#fff}
+.btn:hover{color:var(--terra);transform:translateY(-2px);box-shadow:0 14px 32px #a75d4e22}
+.btn:hover::before{transform:scaleX(1)}
+
+.btn.outline{background:transparent;color:var(--terra)}
+.btn.outline::before{background:var(--terra)}
+.btn.outline:hover{color:#fff;border-color:var(--terra)}
+
+.btn:active,.pill:active{transform:translateY(0) scale(.985);transition-duration:.3s}
+#count{display:inline-block;transition:transform .8s var(--ease)}
+#count.pop{animation:pop .9s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* ---------- hero ---------- */
+.hero{padding:55px 0 75px}
+.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--terra);font-weight:bold}
+.hero h1{font-size:clamp(43px,6vw,72px);line-height:1.04;margin:18px 0}
+.hero p{color:var(--muted);max-width:430px}
+
+.heroImgWrap{overflow:hidden;border-radius:48% 48% 3px 3px}
+.hero img{width:100%;height:560px;object-fit:cover;display:block;
+  animation:bloomImg 2s var(--ease) .4s both, floatImg 11s ease-in-out 2.4s infinite;
+  transition:transform 1.2s var(--ease),filter 1.2s var(--ease)}
+.heroImgWrap:hover img{transform:scale(1.04);filter:brightness(1.04)}
+@keyframes bloomImg{from{opacity:0;transform:scale(.96) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes floatImg{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.heroGrid>div:first-child>*{animation:appear 1.4s var(--ease) both}
+.heroGrid>div:first-child>*:nth-child(1){animation-delay:.45s}
+.heroGrid>div:first-child>*:nth-child(2){animation-delay:.7s}
+.heroGrid>div:first-child>*:nth-child(3){animation-delay:.95s}
+.heroGrid>div:first-child>*:nth-child(4){animation-delay:1.2s}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+
+/* ---------- секции ---------- */
+section{padding:70px 0}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
+.sectionHead h2,section h2{font-size:44px;margin:8px 0}
+.sectionHead p{color:var(--muted);max-width:350px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+.card{background:#fffdfa;padding:12px;border:1px solid var(--line);
+  opacity:0;transform:translateY(30px);filter:blur(3px);
+  transition:opacity 1.3s var(--ease),transform 1.3s var(--ease),filter 1.3s var(--ease),
+    box-shadow 1s var(--ease),border-color 1s var(--ease)}
+.card.in{opacity:1;transform:none;filter:blur(0)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 52px #4b302014;border-color:#dfcac1}
+
+.cardImgWrap{overflow:hidden}
+.card img{width:100%;height:330px;object-fit:cover;display:block;
+  transition:transform 1.2s var(--ease),filter 1.2s var(--ease)}
+.card:hover img{transform:scale(1.06);filter:brightness(1.05) saturate(1.05)}
+
+.card h3{font-size:23px;margin:12px 0 0}
+.card p{color:var(--muted);font-size:13px;margin:2px 0}
+.price{font-weight:bold;color:var(--terra)}
+
+.add{width:100%;padding:12px;margin-top:12px;border:1px solid var(--line);background:white;color:var(--terra)}
+.add::before{background:var(--terra)}
+.add:hover{color:#fff;border-color:var(--terra)}
+.add:hover::before{transform:scaleX(1)}
+.add:active{transform:scale(.985);transition-duration:.25s}
+
+/* ---------- история / контакты ---------- */
+.story{background:#f0e5df}
+.storyGrid,.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.storyImgWrap{overflow:hidden}
+.story img{width:100%;height:420px;object-fit:cover;display:block;
+  transition:transform 1.2s var(--ease),filter 1.2s var(--ease)}
+.storyImgWrap:hover img{transform:scale(1.03);filter:brightness(1.04)}
+.muted{color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{border-top:1px solid #cdb9af;padding:20px 4px;
+  transition:border-color .9s var(--ease),transform .9s var(--ease)}
+.step:hover{border-color:var(--terra);transform:translateY(-3px)}
+.step b{font:26px Georgia;color:var(--terra);display:inline-block;transition:transform 1s var(--ease)}
+.step:hover b{transform:scale(1.1) rotate(-3deg)}
+
+.contact{background:#e8d9d2}
+.form{display:grid;gap:12px}
+.form input,.form textarea{padding:14px;border:1px solid #d5c2ba;background:#fffdf9;font:inherit;
+  transition:border-color .8s var(--ease),box-shadow .8s var(--ease)}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px #a75d4e1a}
+
+/* ---------- футер ---------- */
+.footer{background:#342929;color:#fff;padding:30px 0}
+.foot{display:flex;justify-content:space-between}
+
+/* ---------- появление при скролле ---------- */
+.reveal{opacity:0;transform:translateY(28px);filter:blur(3px);
+  transition:opacity 1.3s var(--ease),transform 1.3s var(--ease),filter 1.3s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
+
+/* ---------- корзина ---------- */
+.shade{position:fixed;inset:0;background:#21181680;z-index:9;display:none;opacity:0;
+  transition:opacity .8s var(--ease-soft)}
+.shade.open{display:block;opacity:1}
+.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(430px,100%);background:#fffdfa;z-index:10;padding:25px;
+  transform:translateX(110%);transition:transform 1s var(--ease);display:flex;flex-direction:column;
+  box-shadow:-20px 0 60px #00000010}
+.drawer.open{transform:none}
+.drawerHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.drawer h2{font-size:30px}
+.close{border:0;background:none;font-size:28px;transition:transform .9s var(--ease),color .9s var(--ease)}
+.close:hover{transform:rotate(90deg);color:var(--terra)}
+.items{overflow:auto;flex:1}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);
+  animation:rowIn .9s var(--ease) both}
+@keyframes rowIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.row img{width:70px;height:80px;object-fit:cover;transition:transform .9s var(--ease)}
+.row:hover img{transform:scale(1.05)}
+.row h3{font-size:17px;margin:0}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button,.remove{background:white;border:1px solid var(--line);padding:3px 8px;
+  transition:background .7s var(--ease),color .7s var(--ease),transform .7s var(--ease)}
+.qty button:hover{background:var(--terra);color:#fff}
+.qty button:active{transform:scale(.95)}
+.remove{color:var(--terra);font-size:11px}
+.remove:hover{background:var(--terra);color:#fff}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0;font-size:18px}
+
+/* ---------- тост ---------- */
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);background:#342929;color:white;
+  padding:12px 20px;opacity:0;transition:opacity .8s var(--ease),transform .8s var(--ease);z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- модалка ---------- */
+.modal{display:none;position:fixed;inset:0;background:#21181688;z-index:15;place-items:center;padding:15px;
+  opacity:0;transition:opacity .8s var(--ease-soft)}
+.modal.open{display:grid;opacity:1}
+.modalBox{background:white;padding:28px;width:min(480px,100%);
+  transform:scale(.96) translateY(16px);transition:transform 1s var(--ease)}
+.modal.open .modalBox{transform:none}
+.modalBox form{display:grid;gap:12px}
+.modalBox input,.modalBox textarea{padding:13px;border:1px solid var(--line);font:inherit;
+  transition:border-color .8s var(--ease),box-shadow .8s var(--ease)}
+.modalBox input:focus,.modalBox textarea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px #a75d4e1a}
+
+/* ---------- адаптив ---------- */
+@media(max-width:800px){
+  .wrap{width:calc(100% - 30px)}
+  .links{display:none}
+  .hero{padding:28px 0 45px}
+  .heroGrid,.storyGrid,.contactGrid{grid-template-columns:1fr;gap:25px}
+  .hero img{height:380px;order:-1}
+  .heroGrid>img{order:-1}
+  .hero h1{font-size:47px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{padding:8px}
+  .card img{height:230px}
+  .card h3{font-size:18px}
+  .sectionHead{display:block}
+  .sectionHead p{margin-top:5px}
+  .steps{grid-template-columns:1fr}
+  .story img{height:320px}
+  section{padding:50px 0}
+  .foot{display:block}
+  .foot>*{display:block;margin:8px 0}
+}
+@media(max-width:420px){
+  .hero h1{font-size:40px}
+  .hero img{height:330px}
+  .card img{height:190px}
+  .card h3{font-size:16px}
+  .add{font-size:12px;padding:10px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  body,main,header.head,footer.footer{opacity:1!important;transform:none!important}
+  .reveal,.card{opacity:1!important;transform:none!important;filter:none!important}
+  .pagebar{display:none}
+}
+</style></head><body>
+<div class="pagebar"></div>
+<div class="top">ЦВЕТЫ, СОБРАННЫЕ С ЧУВСТВОМ · ДОСТАВКА ЕЖЕДНЕВНО</div>
+<header class="head"><nav class="wrap"><a class="brand" href="#home">ФЛЁРЕ<small>ЦВЕТОЧНАЯ МАСТЕРСКАЯ</small></a><div class="links"><a href="#catalog">Букеты</a><a href="#about">О мастерской</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></div><button class="pill" id="open">Корзина <b id="count">0</b></button></nav></header>
+<main id="home"><section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">ЦВЕТЫ ДЛЯ ВАШИХ ИСТОРИЙ</div><h1>Красота,<br>которая говорит<br>без слов.</h1><p class="muted">Авторские букеты и нежные цветочные композиции для особенных моментов. Собираем вручную, с вниманием к каждой детали.</p><div class="actions"><a class="btn" href="#catalog">Выбрать букет</a><a class="btn outline" href="#about">Наша история</a></div></div><div class="heroImgWrap"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85" alt="Букет свежих цветов"></div></div></section>
+
+<section id="catalog"><div class="wrap"><div class="sectionHead"><div><div class="eyebrow">КОЛЛЕКЦИЯ ФЛЁРЕ</div><h2>Букеты с настроением</h2></div><p>Композиции для важных событий и простых счастливых дней.</p></div><div class="grid">
+<article class="card"><div class="cardImgWrap"><img loading="lazy" src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=900&q=82" alt="Розовые цветы"></div><h3>Нежное утро</h3><p>Розы и сезонные цветы</p><p class="price">4 900 ₽</p><button class="add" data-id="1">Добавить в корзину</button></article>
+<article class="card"><div class="cardImgWrap"><img loading="lazy" src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=82" alt="Светлая цветочная композиция"></div><h3>Тихая нежность</h3><p>Пионы и эустомы</p><p class="price">5 600 ₽</p><button class="add" data-id="2">Добавить в корзину</button></article>
+<article class="card"><div class="cardImgWrap"><img loading="lazy" src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=82" alt="Яркий букет"></div><h3>Тёплый акцент</h3><p>Ранункулюсы и розы</p><p class="price">4 300 ₽</p><button class="add" data-id="3">Добавить в корзину</button></article></div></div></section>
+
+<section class="story" id="about"><div class="wrap storyGrid"><div class="storyImgWrap"><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1100&q=82" alt="Цветы в мастерской" loading="lazy"></div><div><div class="eyebrow">О МАСТЕРСКОЙ</div><h2>Цветы — это маленькое искусство.</h2><p class="muted">ФЛЁРЕ — концепция цветочной мастерской, где важны естественная красота, гармония оттенков и индивидуальный подход. Каждая композиция создаётся как маленькая история.</p><a class="btn outline" href="#contacts">Связаться с нами</a></div></div></section>
+
+<section id="delivery"><div class="wrap"><div class="eyebrow">ВСЁ ПРОСТО</div><h2>Как оформить заказ</h2><div class="steps"><div class="step"><b>01</b><h3>Выберите букет</h3><p class="muted">Добавьте понравившуюся композицию в корзину.</p></div><div class="step"><b>02</b><h3>Оставьте контакты</h3><p class="muted">Заполните демонстрационную форму.</p></div><div class="step"><b>03</b><h3>Уточните детали</h3><p class="muted">В реальном магазине менеджер согласует доставку.</p></div></div></div></section>
+
+<section class="contact" id="contacts"><div class="wrap contactGrid"><div><div class="eyebrow">БУДЕМ НА СВЯЗИ</div><h2>Есть повод для цветов?</h2><p>Телефон: +7 (000) 000-00-00<br>Почта: hello@fleure.example<br>Ежедневно, 9:00–21:00</p><small>Контактные данные демонстрационные.</small></div><form class="form" id="contactForm"><input required placeholder="Ваше имя"><input required type="tel" placeholder="Телефон"><textarea rows="4" placeholder="Сообщение"></textarea><button class="btn">Отправить сообщение</button></form></div></section></main>
+
+<footer class="footer"><div class="wrap foot"><span class="brand">ФЛЁРЕ</span><small>Учебный демонстрационный проект · 2026</small></div></footer>
+<div class="shade" id="shade"></div><aside class="drawer" id="drawer"><div class="drawerHead"><h2>Ваша корзина</h2><button class="close" id="close">×</button></div><div class="items" id="items">Корзина пока пуста</div><div class="total"><span>Итого</span><b id="sum">0 ₽</b></div><button class="btn" id="checkout">Перейти к оформлению</button></aside>
+<div class="modal" id="modal"><div class="modalBox"><button class="close" id="modalClose" style="float:right">×</button><h2>Оформление заказа</h2><p>Демонстрационная форма. Данные не отправляются.</p><form id="order"><input required placeholder="Ваше имя"><input required type="tel" placeholder="Телефон"><textarea placeholder="Комментарий"></textarea><button class="btn">Подтвердить (демо)</button></form></div></div><div class="toast" id="toast"></div>
+
+<script>
+/* ---------- ПЛАВНАЯ ПРОКРУТКА (JS) ---------- */
+(function(){
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  function smoothScrollTo(targetY, duration){
+    const startY = window.pageYOffset;
+    const diff = targetY - startY;
+    if (Math.abs(diff) < 1) return;
+    let start;
+    function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+    function step(ts){
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      window.scrollTo(0, startY + diff * ease(progress));
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      const headerOffset = 74;
+      const y = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      smoothScrollTo(y, 1100);
+    });
+  });
+})();
+
+/* ---------- ДАННЫЕ И КОРЗИНА ---------- */
+const data={1:{n:"Нежное утро",p:4900,i:"https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=250&q=70"},2:{n:"Тихая нежность",p:5600,i:"https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=250&q=70"},3:{n:"Тёплый акцент",p:4300,i:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=250&q=70"}};
+let cart={};
+const $=x=>document.getElementById(x),rub=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
+
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2200)}
+function popCount(){const c=$("count");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
+
+function render(){
+  let ids=Object.keys(cart);
+  $("count").textContent=ids.reduce((a,k)=>a+cart[k],0);
+  $("sum").textContent=rub(ids.reduce((a,k)=>a+data[k].p*cart[k],0));
+  $("items").innerHTML=ids.length
+    ? ids.map(k=>`<div class="row"><img src="${data[k].i}" alt=""><div><h3>${data[k].n}</h3><small>${rub(data[k].p)}</small><div class="qty"><button data-a="minus" data-id="${k}">−</button>${cart[k]}<button data-a="plus" data-id="${k}">+</button></div></div><button class="remove" data-a="del" data-id="${k}">Удалить</button></div>`).join("")
+    : "Корзина пока пуста";
+}
+
+function show(){ $("drawer").classList.add("open"); $("shade").classList.add("open"); }
+function hide(){ $("drawer").classList.remove("open"); $("shade").classList.remove("open"); }
+
+document.querySelectorAll(".add").forEach(b=>b.onclick=()=>{
+  let k=b.dataset.id; cart[k]=(cart[k]||0)+1; render(); popCount(); toast("Добавлено в корзину");
+});
+
+$("open").onclick=show; $("close").onclick=hide; $("shade").onclick=hide;
+$("items").onclick=e=>{
+  let b=e.target.closest("[data-a]"); if(!b) return; let k=b.dataset.id;
+  if(b.dataset.a==="plus") cart[k]++;
+  if(b.dataset.a==="minus"){ cart[k]--; if(cart[k]<=0) delete cart[k]; }
+  if(b.dataset.a==="del") delete cart[k];
+  render(); popCount();
+};
+$("checkout").onclick=()=>{
+  if(!Object.keys(cart).length){ toast("Корзина пуста"); return; }
+  hide(); $("modal").classList.add("open");
+};
+$("modalClose").onclick=()=>$("modal").classList.remove("open");
+$("order").onsubmit=e=>{
+  e.preventDefault(); $("modal").classList.remove("open"); cart={}; render(); toast("Демонстрационная заявка заполнена");
+};
+$("contactForm").onsubmit=e=>{ e.preventDefault(); e.target.reset(); toast("Спасибо! Это демо-форма"); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ hide(); $("modal").classList.remove("open"); } });
+
+/* ---------- появление при скролле ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+
+document.querySelectorAll(".card").forEach((el,i)=>{
+  el.style.transitionDelay=(i%3)*0.18+"s";
+  io.observe(el);
+});
+
+document.querySelectorAll(".sectionHead, .step, .storyGrid > *, .contactGrid > *").forEach((el,i)=>{
+  el.classList.add("reveal");
+  el.style.transitionDelay=(i%3)*0.15+"s";
+  io.observe(el);
+});
+
+render();
+</script></body></html>
